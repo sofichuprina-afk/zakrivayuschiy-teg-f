@@ -1,16 +1,327 @@
-/* Здесь вы напишете основную часть стилей страницы.
 
-Будьте внимательны! Для корректной работы скриптов на этом сайте нужно, чтобы в HTML некоторые классы были названы особым образом:
-✦ like-icon — для svg-иконки анимированного сердца
-✦ card__like-button — для кнопки Like рядом с иконкой
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ card__icon-button — для кнопки, оборачивающей иконку
-✦ is-liked — для обозначения состояния лайкнутой иконки в виде сердца
-✦ button__text — для обозначения текстового элемента внутри кнопки
 
-*/
-
-.page {
+.site-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 100px;
+  padding-bottom: 100px;
+  font-family: var(--main-font), "sans-serif";
+  background-image: var(--background-gradient);
+  background-size: cover;
+  background-attachment: fixed;
   min-inline-size: 320px;
   min-block-size: 100dvb;
+  font-variation-settings: "wght" var(--card-text-weight);
+}
+
+button {
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.hero-banner {
+  box-sizing: border-box;
+  border: 2px solid var(--accent-color);
+  padding-block: clamp(122px, 119.18px + 0.7512vw, 130px);
+  background-color: var(--background-color);
+  inline-size: var(--container-width);
+}
+
+.hero-brand {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  row-gap: 20px;
+}
+
+.hero-brand-mark {
+  vertical-align: bottom;
+  font-family: var(--accent-font), "sans-serif";
+  font-size: clamp(3.0625rem, 2.7104rem + 1.5023vw, 4.0625rem);
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.hero-heading {
+  vertical-align: bottom;
+  font-family: var(--accent-font), "sans-serif";
+  font-size: clamp(0.875rem, 0.6769rem + 0.8451vw, 1.4375rem);
+  line-height: 100%;
+  letter-spacing: 0%;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+.diary-feed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  row-gap: 50px;
+  box-sizing: border-box;
+  padding: 100px 0px;
+  inline-size: var(--container-width);
+}
+
+.diary-entry {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border: 2px solid var(--accent-color);
+  background-color: var(--background-color);
+}
+
+.entry-heading {
+  padding: 4px 10px;
+  font-family: var(--main-font), "sans-serif";
+  font-size: 18px;
+  font-variation-settings: "wght" var(--card-title-weight);
+}
+
+.entry-frame {
+  position: relative;
+  box-sizing: border-box;
+  border-top: 2px solid var(--accent-color);
+  border-bottom: 2px solid var(--accent-color);
+  overflow: hidden;
+}
+
+.entry-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tone-bright {
+  filter: brightness(200%);
+}
+
+.tone-contrast-bright {
+  filter: contrast(60%) brightness(120%);
+}
+
+.tone-soft-blur {
+  filter: blur(0.2rem);
+}
+
+.tone-mono {
+  filter: grayscale(0.6);
+}
+
+.tone-shift {
+  filter: hue-rotate(150deg);
+}
+
+.tone-vintage-flip {
+  filter: sepia(90%) invert(0.9);
+}
+
+.tone-vivid {
+  filter: saturate(174%) hue-rotate(-30deg);
+}
+
+.tone-deep-contrast {
+  filter: contrast(125%) saturate(130%);
+}
+
+.entry-tag {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  opacity: 0.5;
+  color: var(--text-color);
+  font-family: var(--accent-font), "sans-serif";
+  font-size: 14px;
+  text-shadow:
+    -1px 0 #fff,
+    0 1px #fff,
+    1px 0 #fff,
+    0 -1px #fff;
+  mix-blend-mode: hard-light;
+}
+
+@supports ((text-stroke: 1px #fff) or (-webkit-text-stroke: 1px #fff)) {
+  .entry-tag {
+    text-shadow: none;
+    -webkit-text-stroke: 1px #fff;
+    text-stroke: 1px #fff;
+  }
+}
+
+.entry-body {
+  display: flex;
+  flex-direction: column;
+  row-gap: 25px;
+  box-sizing: border-box;
+  padding: 25px;
+}
+
+.entry-copy {
+  display: flex;
+  flex-direction: column;
+  row-gap: 25px;
+  box-sizing: border-box;
+  font-size: 18px;
+}
+
+.entry-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  align-items: center;
+  column-gap: 12px;
+}
+
+.card__icon-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+.card__icon-button:focus {
+  outline: none;
+}
+
+.card__icon-button:focus-visible {
+  border-color: var(--accent-color);
+}
+
+.card__like-button {
+  height: 38px;
+  width: 130px;
+}
+
+.like-icon {
+  width: 39px;
+  height: 36px;
+}
+
+.primary-btn {
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid var(--accent-color);
+  overflow: hidden;
+  text-align: center;
+  background-color: var(--background-color);
+  transition: box-shadow 0.3s ease;
+}
+
+.primary-btn:focus {
+  outline: none;
+}
+
+.primary-btn:focus-visible {
+  box-shadow: 2px 2px 0px var(--accent-color);
+}
+
+.primary-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--accent-color);
+  transition: transform 0.5s ease-in-out;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.primary-btn:hover::before {
+  transform: scaleX(1);
+}
+
+.button__text {
+  position: relative;
+  z-index: 1;
+  color: var(--button-text-color);
+  font-family: var(--accent-font), "sans-serif";
+  font-size: 14px;
+  line-height: 0.9;
+  mix-blend-mode: difference;
+}
+
+.archive-btn {
+  gap: 8px;
+  width: fit-content;
+  padding: 15px 18px;
+}
+
+.archive-icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  color: var(--button-text-color);
+  inline-size: 21px;
+  block-size: 21px;
+  mix-blend-mode: difference;
+}
+
+.archive-dialog {
+  box-sizing: border-box;
+  border: 2px solid var(--accent-color);
+  padding-inline: clamp(28px, 41.52px - 0.939vw, 38px);
+  padding-block: 28px;
+  font-family: var(--accent-font), "sans-serif";
+  text-transform: uppercase;
+  background-color: var(--background-color);
+  inline-size: clamp(341px, 336.77px + 1.1268vw, 353px);
+}
+
+.archive-dialog[open] {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 30px 20px;
+}
+
+.archive-dialog::backdrop {
+  background-color: rgb(0 0 0 / 0.75);
+}
+
+.archive-dialog-icon {
+  inline-size: 39px;
+  block-size: 39px;
+}
+
+.archive-dialog-form {
+  grid-column: 1 / -1;
+}
+
+.archive-dialog-confirm {
+  padding-block: 9px;
+  inline-size: 100%;
+}
+
+.archive-dialog-body {
+  margin: 0;
+  font-family: var(--accent-font), "sans-serif";
+  font-size: 14px;
+  line-height: 1.5;
+  text-align: left;
+}
+
+@media (width <= 375px) {
+  .entry-tag {
+    top: 23px;
+    right: 11px;
+  }
+
+  .archive-btn {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .archive-icon {
+    inline-size: 28px;
+    block-size: 28px;
+  }
 }
