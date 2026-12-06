@@ -97,6 +97,8 @@ button {
   display: block;
   width: 100%;
   height: auto;
+  object-fit: cover;
+  object-position: center;
 }
 
 .tone-bright {
@@ -169,6 +171,7 @@ button {
   row-gap: 25px;
   box-sizing: border-box;
   font-size: 18px;
+  line-height: 21px;
 }
 
 .entry-actions {
@@ -176,7 +179,7 @@ button {
   flex-direction: row;
   justify-content: end;
   align-items: center;
-  column-gap: 12px;
+  column-gap: 7 px;
 }
 
 .card__icon-button {
