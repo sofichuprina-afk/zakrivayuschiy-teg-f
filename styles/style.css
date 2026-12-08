@@ -4,15 +4,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 100px;
-  padding-bottom: 100px;
+  min-inline-size: 320px;
+  min-block-size: 100dvb;
   font-family: var(--main-font), "sans-serif";
+  font-variation-settings: "wght" var(--card-text-weight);
   background-image: var(--background-gradient);
   background-size: cover;
   background-attachment: fixed;
-  min-inline-size: 320px;
-  min-block-size: 100dvb;
-  font-variation-settings: "wght" var(--card-text-weight);
 }
 
 button {
@@ -27,9 +25,10 @@ button {
 .hero-banner {
   box-sizing: border-box;
   border: 2px solid var(--accent-color);
+  margin-block-start: 100px;
   padding-block: clamp(122px, 119.18px + 0.7512vw, 130px);
   background-color: var(--background-color);
-  inline-size: var(--container-width);
+  inline-size: var(--container-width)
 }
 
 .hero-brand {
@@ -66,7 +65,7 @@ button {
   align-items: center;
   row-gap: 50px;
   box-sizing: border-box;
-  padding: 100px 0px;
+  padding-block: 100px 103px;
   inline-size: var(--container-width);
 }
 
@@ -95,8 +94,8 @@ button {
 
 .entry-photo {
   display: block;
-  width: 100%;
-  height: auto;
+  inline-size: 100%;
+  aspect-ratio: 1 / 1;
   object-fit: cover;
   object-position: center;
 }
@@ -179,7 +178,7 @@ button {
   flex-direction: row;
   justify-content: end;
   align-items: center;
-  column-gap: 7 px;
+  column-gap: 6px;
 }
 
 .card__icon-button {
